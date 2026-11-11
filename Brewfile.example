@@ -26,7 +26,6 @@
 # brew 'gitleaks'              # https://formulae.brew.sh/formula/gitleaks
 # brew 'gnupg'
 # brew 'hashicorp/tap/packer'
-# brew 'herdr'                 # https://formulae.brew.sh/formula/herdr#default
 # brew 'httpie'
 # brew 'htop'
 # brew 'hub'
