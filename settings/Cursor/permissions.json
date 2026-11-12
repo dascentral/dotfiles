@@ -26,7 +26,8 @@
     "tail",
     "which",
     "vendor/bin/pest",
-    "vendor/bin/pint"
+    "vendor/bin/pint",
+    "npm run"
   ],
   // MCP tools that can auto-run without approval.
   // Mirrors the mcp__*__ entries from config/Claude/settings.json.
