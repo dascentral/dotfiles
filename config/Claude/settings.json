@@ -200,19 +200,14 @@
     "chief-of-staff": "off",
     "claude-handoff": "off",
     "grill-me": "off",
-    "improve-codebase-architecture": "off",
     "loop-me": "off",
-    "retro": "off",
     "setup-matt-pocock-skills": "off",
     "setup-ts-deep-modules": "off",
-    "teach": "off",
     "to-questionnaire": "off",
-    "to-tickets": "off",
     "triage": "off",
     "wait-what": "off",
     "writing-beats": "off",
     "writing-fragments": "off",
-    "writing-shape": "off",
-    "implement-spec": "off"
+    "writing-shape": "off"
   }
 }
