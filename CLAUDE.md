@@ -65,7 +65,7 @@ Both source `lib/config.sh` which loads `lib/colors.sh` (terminal color vars) an
   - `settings/VSCode/User/` → `~/Library/Application Support/Code/User/`
   - `settings/macOS/config` — macOS `defaults` commands (referenced by `scripts/macos.sh`)
 - **`config/`** — Source configs that get linked or copied to `~`:
-  - `config/Claude/skills/` — Claude Code user-level skills, one directory per skill, each containing a `SKILL.md`. Copied (not symlinked) per-directory into `~/.claude/skills/` by `scripts/claude.sh`, so plugin-installed and hand-authored skills can coexist alongside dotfiles-managed ones. The `_shared/` directory holds reference files used by multiple skills, not skills themselves.
+  - `config/Claude/` — Claude Code user-level config. `scripts/claude.sh` symlinks `settings.json` and `statusline.sh` into `~/.claude/`. Also holds a user-level `CLAUDE.md`. Skills are not managed here.
   - `config/Git/` — Git configuration (linked to `~/.gitconfig`). `hooks/gitleaks-pre-commit` is registered as a config-based `hook.gitleaks` (Git 2.54+), so it runs in every repo alongside repo-local hooks such as Husky.
   - `config/Alfred/` — Alfred workflows
 - **`lib/`** — Shared bash utilities (`colors.sh`, `functions.sh`, `config.sh`)
