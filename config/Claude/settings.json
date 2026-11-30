@@ -142,8 +142,11 @@
   },
   "permissions": {
     "allow": [
+      "Bash(cat:*)",
       "Bash(composer analyze:*)",
+      "Bash(composer install:*)",
       "Bash(cp:*)",
+      "Bash(echo:*)",
       "Bash(find:*)",
       "Bash(grep:*)",
       "Bash(gh:*)",

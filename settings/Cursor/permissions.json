@@ -7,9 +7,6 @@
     "find",
     "grep",
     "gh",
-    "gh api repos/AKQA-group/akqa-na-intranet/pulls/",
-    "gh api graphql",
-    "gh pr view",
     "git add",
     "git branch",
     "git commit",
@@ -27,7 +24,10 @@
     "which",
     "vendor/bin/pest",
     "vendor/bin/pint",
-    "npm run"
+    "npm run",
+    "cat",
+    "echo",
+    "composer install"
   ],
   // MCP tools that can auto-run without approval.
   // Mirrors the mcp__*__ entries from config/Claude/settings.json.
