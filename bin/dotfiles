@@ -19,6 +19,6 @@ ${DOTFILES}/scripts/cursor.sh
 ${DOTFILES}/scripts/claude.sh
 
 # I use a private script to clone and update repositories
-if [ -e "${PRIVATE}" ]; then
-    ${PRIVATE}/scripts/repos.sh
+if [ -e "${FOUNDRY}" ]; then
+    ${FOUNDRY}/scripts/repos.sh
 fi

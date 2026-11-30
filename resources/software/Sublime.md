@@ -26,7 +26,7 @@ In order to ensure a consistent experience across computers, I store my settings
 ```bash
 cd ${HOME}/Library/Application\ Support/Sublime\ Text\ 3/Packages/
 rm -rf User
-ln -s ~/.private/settings/Sublime/User
+ln -s ~/foundry/settings/Sublime/User
 ```
 
 ### Create Application Shortcut

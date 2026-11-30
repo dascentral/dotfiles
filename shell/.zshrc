@@ -1,5 +1,5 @@
 export DOTFILES=${HOME}/.dotfiles
-export PRIVATE=${HOME}/.private
+export FOUNDRY=${HOME}/foundry
 export CODE=${HOME}/Code
 
 # If you come from bash you might have to change your $PATH.
@@ -112,7 +112,7 @@ source $ZSH/oh-my-zsh.sh
 # Source Aliases
 source ~/.dotfiles/shell/.aliases
 [ -s "${HOME}/.aliases-local" ] && source ~/.aliases-local
-[ -s "${HOME}/.private/shell/.aliases" ] && source ~/.private/shell/.aliases
+[ -s "${FOUNDRY}/shell/.aliases" ] && source "${FOUNDRY}/shell/.aliases"
 
 # Source Functions
 source ~/.dotfiles/lib/config.sh
@@ -125,7 +125,7 @@ export PATH=$PATH:/usr/local/sbin
 export PATH=$PATH:/Users/Shared/DBngin/mysql/8.0.33/bin
 export PATH=$PATH:~/.composer/vendor/bin
 export PATH=$PATH:~/.dotfiles/bin
-export PATH=$PATH:~/.private/bin
+export PATH=$PATH:${FOUNDRY}/bin
 export PATH=$PATH:~/.local/bin
 
 # Node Version Manager

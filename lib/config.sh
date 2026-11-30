@@ -1,5 +1,5 @@
 export DOTFILES="${HOME}/.dotfiles"
-export PRIVATE="${HOME}/.private"
+export FOUNDRY="${HOME}/foundry"
 
 source "${HOME}/.dotfiles/lib/colors.sh"
 source "${HOME}/.dotfiles/lib/functions.sh"

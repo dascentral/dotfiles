@@ -4,9 +4,9 @@ source "${HOME}/.dotfiles/lib/config.sh"
 
 # While I am happy to share my dotfiles with the world, I keep
 # a few sensitive items within another private repository.
-if [ -e "${PRIVATE}" ]; then
-    info "Pulling latest from Git: ${PRIVATE}"
-    cd "${PRIVATE}" || abort "Could not enter ${PRIVATE}"
+if [ -e "${FOUNDRY}" ]; then
+    info "Pulling latest from Git: ${FOUNDRY}"
+    cd "${FOUNDRY}" || abort "Could not enter ${FOUNDRY}"
     git pull
     printf "\n"
 fi
