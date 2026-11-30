@@ -161,6 +161,7 @@
       "Bash(ls:*)",
       "Bash(mkdir:*)",
       "Bash(mv:*)",
+      "Bash(npm run:*)",
       "Bash(pwd:*)",
       "Bash(tail:*)",
       "Bash(which:*)",

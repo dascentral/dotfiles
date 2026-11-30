@@ -2,32 +2,31 @@
   // Terminal commands that can auto-run without approval.
   // Mirrors the Bash() entries from config/Claude/settings.json.
   "terminalAllowlist": [
+    "cat",
     "composer analyze",
+    "composer install",
     "cp",
+    "echo",
     "find",
-    "grep",
     "gh",
     "git add",
     "git branch",
-    "git commit",
     "git checkout",
+    "git commit",
     "git diff",
     "git log",
     "git status",
-    "git push",
     "git tag",
+    "grep",
     "ls",
     "mkdir",
     "mv",
+    "npm run",
     "pwd",
     "tail",
-    "which",
     "vendor/bin/pest",
     "vendor/bin/pint",
-    "npm run",
-    "cat",
-    "echo",
-    "composer install"
+    "which"
   ],
   // MCP tools that can auto-run without approval.
   // Mirrors the mcp__*__ entries from config/Claude/settings.json.
