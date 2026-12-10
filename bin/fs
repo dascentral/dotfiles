@@ -2,17 +2,35 @@
 
 source "${HOME}/.dotfiles/lib/config.sh"
 
-# git -C . rev-parse 2>/dev/null; echo $?
+USAGE="Usage: fs [--fix|--chore] [name]"
+
+prefix="feature"
+name=""
+
+for arg in "$@"; do
+    case "$arg" in
+        --fix)   prefix="fix" ;;
+        --chore) prefix="chore" ;;
+        -*)      usage "$USAGE" ;;
+        *)
+            if [ -n "$name" ]; then
+                usage "$USAGE"
+            fi
+            name="$arg"
+            ;;
+    esac
+done
+
+if [ -z "$name" ]; then
+    usage "$USAGE"
+fi
+
 if ! [ -d .git ]; then
     abort "Please execute from the root of a git repository."
 fi
 
 if git_is_dirty; then
     abort "Your working directory is not clean."
-fi
-
-if [ $# != 1 ]; then
-    usage "Usage: fs [feature]"
 fi
 
 if git_branch_exists "develop"; then
@@ -27,5 +45,5 @@ else
     abort "No 'main' or 'develop' branches found";
 fi
 
-info "\nCreating feature branch."
-git checkout -b "feature/${@}"
+info "\nCreating ${prefix} branch."
+git checkout -b "${prefix}/${name}"
