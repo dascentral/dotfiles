@@ -2,30 +2,9 @@
 
 source "${HOME}/.dotfiles/lib/config.sh"
 
-# git -C . rev-parse 2>/dev/null; echo $?
-if ! [ -d .git ]; then
-    abort "Please execute from the root of a git repository."
+if ! laravel_application_root; then
+    abort "You are not in the root of a Laravel application."
 fi
 
-if git_is_dirty; then
-    abort "Your working directory is not clean."
-fi
-
-if [ $# != 1 ]; then
-    usage "Usage: fix [feature]"
-fi
-
-if git_branch_exists "develop"; then
-    info "\nGetting latest from develop."
-    git checkout develop
-    git domo
-elif git_branch_exists "main"; then
-    info "\nGetting latest from main."
-    git checkout main
-    git fomo
-else
-    abort "No 'main' or 'develop' branches found";
-fi
-
-info "\nCreating feature branch."
-git checkout -b "fix/${@}"
+info "Executing 'composer fix'"
+composer fix
