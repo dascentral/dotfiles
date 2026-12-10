@@ -90,3 +90,17 @@ The `Brewfile` at the repo root is machine-specific and git-ignored. `Brewfile.e
 ### Primary Tech Stack Supported
 
 PHP/Laravel development environment: Composer (with global packages like `laravel/installer`, `laravel/valet`), PHP tooling (Intelephense, PHP-CS-Fixer via Pint), plus general web dev (Tailwind CSS, ESLint, Prettier).
+
+## Agent skills
+
+### Issue tracker
+
+Issues are tracked in this repo's GitHub Issues, using the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default triage labels are used as-is (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
