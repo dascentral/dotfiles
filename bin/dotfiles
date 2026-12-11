@@ -17,6 +17,7 @@ ${DOTFILES}/scripts/sublime.sh
 ${DOTFILES}/scripts/vscode.sh
 ${DOTFILES}/scripts/cursor.sh
 ${DOTFILES}/scripts/claude.sh
+${DOTFILES}/scripts/launchd.sh
 
 # I use a private script to clone and update repositories
 if [ -e "${FOUNDRY}" ]; then

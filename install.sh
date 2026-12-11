@@ -31,6 +31,7 @@ ${DOTFILES}/scripts/cursor.sh
 ${DOTFILES}/scripts/vscode.sh
 ${DOTFILES}/scripts/sublime.sh
 ${DOTFILES}/scripts/macos.sh
+${DOTFILES}/scripts/launchd.sh
 ${DOTFILES}/scripts/claude.sh
 
 # TODO: The Mackup script only configures Mackup. Determine when/how to run "mackup restore -v -f"
