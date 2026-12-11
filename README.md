@@ -128,6 +128,25 @@ dotfiles
 
 ## Optional Configurations
 
+### Downloads to Desktop
+
+`scripts/launchd.sh` installs a launchd agent that moves each new file in `~/Downloads` to `~/Desktop`. It skips in-progress downloads (`.crdownload`, `.download`, `.part`) and never overwrites, appending " 2", " 3", and so on to the name instead. Activity is logged to `~/Library/Logs/downloads-to-desktop.log`.
+
+macOS privacy controls block the agent until `/bin/zsh` has Full Disk Access. If the log shows "Operation not permitted", open System Settings > Privacy & Security > Full Disk Access, click +, press Cmd-Shift-G, enter `/bin/zsh`, and then restart the agent:
+
+```bash
+launchctl kickstart -k gui/$(id -u)/com.dascentral.downloads-to-desktop
+```
+
+To remove it:
+
+```bash
+launchctl bootout gui/$(id -u)/com.dascentral.downloads-to-desktop
+rm ~/Library/LaunchAgents/com.dascentral.downloads-to-desktop.plist
+```
+
+Also delete or rename `config/launchd/com.dascentral.downloads-to-desktop.plist`, or the next `dotfiles` run will reinstall it.
+
 ### Gatekeeper
 
 [Gatekeeper](<https://en.wikipedia.org/wiki/Gatekeeper_(macOS)>) is a security feature of macOS. Some of the software installed via the `Brewfile` is published by what Apple considers "unidentified developers."
