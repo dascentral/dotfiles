@@ -82,6 +82,11 @@
   "accessibility.signals.chatRequestSent": { "sound": "off" },
   "accessibility.signals.chatResponseReceived": { "sound": "off" },
   "accessibility.signals.chatEditModifiedFile": { "sound": "off" },
+  "accessibility.signals.lineHasInlineSuggestion": { "sound": "off" },
+  "accessibility.signals.nextEditSuggestion": {
+    "sound": "off",
+    "announcement": "off",
+  },
   "accessibility.signals.progress": { "sound": "off" },
   "accessibility.signals.terminalCommandSucceeded": { "sound": "off" },
   "accessibility.signals.terminalCommandFailed": { "sound": "off" },
