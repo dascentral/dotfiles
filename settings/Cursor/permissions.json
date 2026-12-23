@@ -1,35 +1,77 @@
 {
-  // Terminal commands that can auto-run without approval.
-  // Mirrors the Bash() entries from config/Claude/settings.json.
+  // Written for Cursor's "Allowlist (with Sandbox)" run mode. Select it in
+  // Settings > Agents > Approvals & Execution; it cannot be set from this file.
+  //
+  // Allowlisted commands run OUTSIDE the sandbox without asking, so keep this list
+  // short. Anything not listed runs inside the sandbox without asking, and Cursor
+  // prompts only when a command needs more access than the sandbox gives it.
+  //
+  // Entries match by prefix: "git branch" would also allow "git branch -D main".
+  // Do not add commands that can run other code or change remote state, such as
+  // composer, npm, find, gh, gh api, curl, php or python3.
+  //
+  // This is deliberately stricter than the allow list in config/Claude/settings.json.
   "terminalAllowlist": [
+    // Navigate and read
     "cat",
-    "composer analyze",
-    "composer install",
-    "cp",
+    "cd",
     "echo",
-    "find",
-    "gh",
-    "git add",
-    "git branch",
-    "git checkout",
-    "git commit",
-    "git diff",
-    "git log",
-    "git status",
-    "git tag",
     "grep",
+    "head",
     "ls",
-    "mkdir",
-    "mv",
-    "npm run",
     "pwd",
     "tail",
-    "vendor/bin/pest",
-    "vendor/bin/pint",
+    "wc",
     "which",
-    "composer"
+    // Local, easily reversed
+    "git add",
+    "mkdir",
+    // Read-only Git
+    "git branch --show-current",
+    "git diff",
+    "git log",
+    "git rev-parse",
+    "git show",
+    "git status",
+    // Read-only GitHub (needs network and credentials, so the sandbox can't run it)
+    "gh issue list",
+    "gh issue view",
+    "gh pr checks",
+    "gh pr diff",
+    "gh pr list",
+    "gh pr view",
+    "gh run list",
+    "gh run view"
   ],
-  // MCP tools that can auto-run without approval.
-  // Mirrors the mcp__*__ entries from config/Claude/settings.json.
-  "mcpAllowlist": ["context7:*", "laravel-boost:*"]
+  // MCP tools that run without asking, as "server:tool". Read-only tools only.
+  // laravel-boost:tinker is left out because it runs arbitrary PHP.
+  "mcpAllowlist": [
+    "context7:*",
+    "laravel-boost:application-info",
+    "laravel-boost:browser-logs",
+    "laravel-boost:database-connections",
+    "laravel-boost:database-query",
+    "laravel-boost:database-schema",
+    "laravel-boost:get-absolute-url",
+    "laravel-boost:last-error",
+    "laravel-boost:read-log-entries",
+    "laravel-boost:search-docs"
+  ],
+  // Used only in Auto-review mode; it has NO effect in either Allowlist mode. Kept so
+  // the guidance applies wherever Auto-review is available. It is not enforcement.
+  "autoRun": {
+    "allow_instructions": [
+      "Running the project's own tests, linters, formatters, static analysis and builds is fine, for example Pest, PHPUnit, Pint, PHPStan, ESLint, Prettier and Vite.",
+      "Installing dependencies already pinned in the project's lockfile is fine, for example composer install or npm ci.",
+      "Creating branches, switching branches and committing locally is fine when it does not discard uncommitted work."
+    ],
+    "block_instructions": [
+      "Ask before changing anything on a remote: git push, creating, merging or closing pull requests or issues, publishing releases, or gh api calls that write.",
+      "Ask before discarding or rewriting work: git reset --hard, git clean, git checkout or restore over uncommitted changes, force-deleting branches, rebasing, or recursive deletes.",
+      "Ask before adding, upgrading or globally installing packages, or piping a downloaded script into a shell or interpreter.",
+      "Ask before destructive database commands such as migrate:fresh, migrate:reset, db:wipe, or any command aimed at a staging or production environment.",
+      "Ask before reading or sending credentials, such as .env files, SSH keys, tokens or keychain items.",
+      "Ask before changing files outside the workspace, including shell startup files and the settings of Cursor, Claude Code or Git."
+    ]
+  }
 }
