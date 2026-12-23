@@ -26,12 +26,9 @@
     // Local, easily reversed
     "git add",
     "mkdir",
-    // Read-only Git
+    // Read-only Git. diff, log and show are left out: --output lets them write files.
     "git branch --show-current",
-    "git diff",
-    "git log",
     "git rev-parse",
-    "git show",
     "git status",
     // Read-only GitHub (needs network and credentials, so the sandbox can't run it)
     "gh issue list",
