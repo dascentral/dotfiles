@@ -7,6 +7,15 @@ source "${HOME}/.dotfiles/lib/config.sh"
 
 info "Customizing macOS."
 
+# Print every preference domain this script writes to, so we can detect changes
+macos_settings_snapshot() {
+    defaults read -g
+    defaults read com.apple.dock
+    defaults read com.apple.driver.AppleBluetoothMultitouch.trackpad
+}
+
+settings_before="$(macos_settings_snapshot 2>/dev/null)"
+
 # --- Appearance ---
 # Auto Light/Dark Mode
 defaults write -g AppleInterfaceStyleSwitchesAutomatically -bool true
@@ -31,6 +40,9 @@ defaults write com.apple.dock autohide -bool true
 
 # Hide recent apps in Dock
 defaults write com.apple.dock show-recents -bool false
+
+# Show the app switcher (Cmd+Tab) on the display with the Dock
+defaults write com.apple.dock appswitcher-dock-display -bool true
 
 # Mission Control: Don’t rearrange Spaces
 defaults write com.apple.dock mru-spaces -bool false
@@ -70,8 +82,12 @@ defaults write -g com.apple.trackpad.trackpadCornerClickBehavior -int 1
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
 
 # --- Apply System Changes ---
-killall Dock
-killall SystemUIServer
-
-success "Custom settings applied. Restart may be required."
+# Restarting the Dock and menu bar is disruptive, so only do it when needed
+if [ "${settings_before}" != "$(macos_settings_snapshot 2>/dev/null)" ]; then
+    killall Dock
+    killall SystemUIServer
+    success "Custom settings applied. Restart may be required."
+else
+    success "Custom settings already up-to-date."
+fi
 printf "\n"
