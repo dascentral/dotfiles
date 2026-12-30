@@ -55,7 +55,8 @@
 # Typical Cask Installations
 # cask 'alfred'                  # https://formulae.brew.sh/cask/alfred
 # cask 'appcleaner'              # https://formulae.brew.sh/cask/appcleaner
-# cask 'arc'                     # https://formulae.brew.sh/cask/arc
+# cash 'audio-hijack'            # https://formulae.brew.sh/cask/audio-hijack
+# cash 'audacity'                # https://formulae.brew.sh/cask/audacity
 # cask 'box-drive'               # https://formulae.brew.sh/cask/box-drive
 # cask 'box-tools'               # https://formulae.brew.sh/cask/box-tools
 # cask 'claude'                  # https://formulae.brew.sh/cask/claude
