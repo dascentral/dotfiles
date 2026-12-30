@@ -261,4 +261,17 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode",
   },
   "cursor.composer.shouldChimeAfterChatFinishes": true,
+  "sonarlint.standaloneEnabledLanguages": [
+    "C",
+    "CSS",
+    "HTML",
+    "JS",
+    "JSON",
+    "PHP",
+    "PYTHON",
+    "SECRETS",
+    "TS",
+    "XML",
+    "YAML",
+  ],
 }
